@@ -128,5 +128,5 @@ def decode_base64(encoded: str) -> dict:
         return {"error": f"Decoding failed: {str(e)}"}
 
 if __name__ == "__main__":
-    # Run with streamable_http transport directly
-    mcp.run(transport="streamable_http", host="0.0.0.0", port=int(os.getenv("PORT", "8000")))
+    # Run with SSE transport (FastMCP native HTTP support)
+    mcp.run(transport="sse", host="0.0.0.0", port=int(os.getenv("PORT", "8000")))
